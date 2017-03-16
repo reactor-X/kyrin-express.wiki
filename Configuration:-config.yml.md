@@ -1,4 +1,4 @@
-This file is found as config-dev/config-prod in the config directory. The container is initialised using the relevant node environment's configuration file. Configurations for logger,connections, application name and static path bindings are specified here.
+This file is found as config-dev.yml/config-prod.yml in the config directory. The container is initialised using the relevant node environment's configuration file. Configurations for logger,connections, application name and static path bindings are specified here.
 
 # Structure
 The file contains two keys, application and middlewares. 
@@ -40,7 +40,7 @@ application:
 You can specify network connections here, a connection can be a simple connection to a host over a port or a database connection. (Currently only mongodb is supported). Kyrin uses mongoose to provide database connectivity to the application.
 
 > Migration configuration is automatically generated for a connection when a model from that connection
-> is loaded. Migration configurations are stored in migrations separately for each new connection.
+> is loaded. Migration configurations are stored in migrations directory separately for each new connection.
 
 __config.yml__
 ```sh
@@ -58,3 +58,33 @@ application:
             password:yourpassword #optional
 ```
 
+## logger
+Kyrin achieves logging through bunyan middleware. Logs are written to var/log/environment/app.log for application and to var/log/environment/network.log by default. You can override this behavior by specifying logging mode here.
+
+> File and TCP modes are supported currently. TCP host should be specified in connections. The 
+> specified connection can then be used to send logs over TCP. Paths is absolute in case of file mode.
+
+__config.yml__
+```sh
+application:
+    logger:
+        mode: file
+        path: /var/log/myapp #Path to directory.
+
+                          OR
+    logger:
+        mode: tcp
+        connection: logstash
+
+```
+
+## default_log_level
+Supported values : trace,debug,info,warn,error,fatal
+Here you can specify the default log level for the application. Any log message having a priority/level equal or higher than specified default will be written to logs.
+
+__config.yml__
+```sh
+application:
+    default_log_level: info
+
+```
