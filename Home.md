@@ -47,7 +47,7 @@ kyrin-express
 | Static Paths (Alias)|
 | Express Middlewares|
 
-| routing.yml |
+| [routing.yml] |
 | ------ |
 | Controllers |
 
@@ -62,3 +62,4 @@ kyrin-express
 Click on one of the links on the right to explore more.
 
 [config.yml]: <https://github.com/reactor-X/kyrin-express/wiki/Configuration:-config.yml>
+[routing.yml]: <https://github.com/reactor-X/kyrin-express/wiki/Configuration:-routing.yml>
