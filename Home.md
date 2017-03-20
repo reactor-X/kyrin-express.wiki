@@ -51,11 +51,11 @@ kyrin-express
 | ------ |
 | Controllers |
 
-| services.yml |
+| [services.yml] |
 | ------ |
 | Services |
 
-| parameters.yml |
+| [parameters.yml] |
 | ------ |
 | Global Parameters |
 
@@ -63,3 +63,5 @@ Click on one of the links on the right to explore more.
 
 [config.yml]: <https://github.com/reactor-X/kyrin-express/wiki/Configuration:-config.yml>
 [routing.yml]: <https://github.com/reactor-X/kyrin-express/wiki/Configuration:-routing.yml>
+[services.yml]: <https://github.com/reactor-X/kyrin-express/wiki/Configuration:-services.yml>
+[parameters.yml]: <https://github.com/reactor-X/kyrin-express/wiki/Configuration:-parameters.yml>
